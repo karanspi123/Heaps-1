@@ -1,43 +1,29 @@
 import java.util.PriorityQueue;
 
-class MergeKSorted{
-public class ListNode{
-        int val;
-        ListNode next;
+// LeetCode 23: Merge k Sorted Lists
+// Time: O(N log k), Space: O(k)
+// ListNode is provided by the judge (see ListNode.java for local use).
+class Solution {
+    public ListNode mergeKLists(ListNode[] lists) {
+        PriorityQueue<ListNode> minHeap = new PriorityQueue<>((a, b) -> Integer.compare(a.val, b.val));
 
-        ListNode(int val){
-            this.val = val;
+        for (ListNode head : lists) {
+            if (head != null) {
+                minHeap.add(head);
+            }
         }
 
-        ListNode(int val,ListNode next){
-            this.val = val;
-            this.next = next;
+        ListNode dummy = new ListNode(-1);
+        ListNode tail = dummy;
+
+        while (!minHeap.isEmpty()) {
+            ListNode node = minHeap.poll();
+            tail.next = node;
+            tail = tail.next;
+            if (node.next != null) {
+                minHeap.add(node.next);
+            }
         }
-}
-
-class Solution{
-
-public ListNode mergeKLists(ListNode lists[]){
-
-    PriorityQueue<ListNode> pq =  new PriorityQueue<>((a,b)->Integer.compare(a.val,b.val));
-
-    for(ListNode head : lists){
-        if(head!=null){
-            pq.add(head);
-        }
+        return dummy.next;
     }
-    ListNode dummy =  new ListNode(-1);
-    ListNode curr = dummy;
-
-    while(!pq.isEmpty()){
-        ListNode min =  pq.poll();
-        curr.next = min;
-        curr = curr.next;
-        if(curr.next!=null){
-            pq.add(curr.next);
-        }
-    }
-    return dummy.next;
-}
-}
 }

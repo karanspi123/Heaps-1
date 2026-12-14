@@ -1,21 +1,16 @@
 import java.util.PriorityQueue;
 
-class ProblemKLargest {
+// LeetCode 215: Kth Largest Element in an Array
+// Time: O(n log k), Space: O(k)
+class Solution {
     public int findKthLargest(int[] nums, int k) {
-       PriorityQueue<Integer> heap = new PriorityQueue<>();
-       for(int n :nums){
-        heap.add(n);
-        if(heap.size()>k){
-            heap.poll();
+        PriorityQueue<Integer> minHeap = new PriorityQueue<>();
+        for (int n : nums) {
+            minHeap.offer(n);
+            if (minHeap.size() > k) {
+                minHeap.poll();
+            }
         }
-       }
-     return heap.peek();
-    }
-    public static void main(String ap[]){
-        ProblemKLargest s = new ProblemKLargest();
-        int nums[] = new int[]{4,5,22,9,8};
-        
-         System.out.println( s.findKthLargest(nums, 3));
-
+        return minHeap.peek();
     }
 }
